@@ -1,0 +1,101 @@
+:root {
+  --bg: #eef2f4;
+  --panel: #ffffff;
+  --ink: #14232b;
+  --muted: #5b6b74;
+  --line: #cfd9de;
+  --accent: #0b6e8a;      /* harbour blue */
+  --accent-ink: #ffffff;
+  --ok: #2a7d4f;
+  --bad: #b3372b;
+  --rust: #c8643b;        /* container rust, used for the layer marks only */
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+
+.page { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+
+.head h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.sub { margin: 8px 0 28px; color: var(--muted); }
+
+/* the one memorable element: the three-layer stack that proves the demo works */
+.stack {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+.layer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-left: 6px solid var(--rust);
+}
+.layer + .layer { border-top: 1px solid var(--line); }
+.stack.down .layer { border-left-color: var(--bad); }
+.stack.up .layer:nth-child(2),
+.stack.up .layer:nth-child(3) { border-left-color: var(--ok); }
+.layer-name { font-weight: 700; }
+.layer-val { color: var(--muted); text-align: right; }
+
+.add { display: flex; gap: 8px; margin-bottom: 20px; }
+.add input {
+  flex: 1;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+button:hover { filter: brightness(1.1); }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.list label { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
+.list li.done span { text-decoration: line-through; color: var(--muted); }
+.del { background: transparent; color: var(--bad); padding: 6px 10px; }
+.del:hover { background: #f6e3e0; filter: none; }
+
+.empty { color: var(--muted); }
+.error {
+  color: var(--bad);
+  background: #f6e3e0;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .add { flex-direction: column; }
+}
